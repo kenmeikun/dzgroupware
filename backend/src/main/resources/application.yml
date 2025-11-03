@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: dztw-groupware
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/groupware
+    username: groupware
+    password: groupware123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  ldap:
+    urls: ldap://localhost:1389
+    base: dc=dztw,dc=com
+    username: cn=admin,dc=dztw,dc=com
+    password: admin
+
+server:
+  address: 0.0.0.0
+  port: 8081
+
+app:
+  jwt:
+    secret: dztw-groupware-secret-key-for-jwt-token-generation-2024
+    expiration: 86400000 # 24 hours
+
+  file:
+    upload-dir: /app/dztw-groupware/files
+    profile-image-dir: /app/dztw-groupware/files/profiles
+    expense-attachment-dir: /app/dztw-groupware/files/expense-attachments
+
+  ldap:
+    sync:
+      enabled: true
+      cron: "0 0 2 * * ?" # Every day at 2 AM
+    user-dn-pattern: uid={0},ou=users
+    group-search-base: ou=groups
+    group-search-filter: (member={0})
+
+logging:
+  level:
+    com.dztw.groupware: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.ldap: DEBUG

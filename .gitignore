@@ -1,0 +1,46 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Backend
+backend/build/
+backend/.gradle/
+backend/out/
+backend/bin/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.log
+frontend/.env.local
+frontend/.env.production.local
+
+# Docker
+docker/ldap/ldap_data/
+docker/ldap/ldap_config/
+
+# Logs
+*.log
+logs/
+
+# Files directory (uploaded files)
+/files/
+/file/
+
+# History directory
+/history/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
