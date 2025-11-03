@@ -45,7 +45,7 @@ public class ExpenseReport extends BaseEntity {
     @Column(length = 500)
     private String receivers; // 수신자 (쉼표로 구분된 사용자 ID 또는 이름)
 
-    @Column(length = 500)
+    @Column(name = "reference_users", length = 500)
     private String references; // 참조자 (쉼표로 구분된 사용자 ID 또는 이름)
 
     // 지출내역 (OneToMany)

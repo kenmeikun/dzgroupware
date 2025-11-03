@@ -3,15 +3,20 @@ package com.dztw.groupware.approval.controller;
 import com.dztw.groupware.approval.dto.ApprovalActionRequest;
 import com.dztw.groupware.approval.dto.ApprovalCreateRequest;
 import com.dztw.groupware.approval.dto.ApprovalResponse;
+import com.dztw.groupware.approval.entity.ApprovalStatus;
+import com.dztw.groupware.approval.entity.DocumentType;
 import com.dztw.groupware.approval.service.ApprovalService;
 import com.dztw.groupware.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -87,5 +92,25 @@ public class ApprovalController {
         }
 
         return ResponseEntity.ok(ApiResponse.success(approval));
+    }
+
+    /**
+     * 전체 결재 문서 조회 (관리자 전용)
+     * 검색 필터: 문서타입, 상태, 검색어(문서번호/제목), 기안일 범위
+     */
+    @GetMapping("/all")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<List<ApprovalResponse>>> getAllApprovals(
+            @RequestParam(required = false) DocumentType documentType,
+            @RequestParam(required = false) ApprovalStatus status,
+            @RequestParam(required = false) String searchType,  // "documentNumber" or "title"
+            @RequestParam(required = false) String searchValue,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate
+    ) {
+        List<ApprovalResponse> approvals = approvalService.getAllApprovalsWithFilters(
+                documentType, status, searchType, searchValue, startDate, endDate
+        );
+        return ResponseEntity.ok(ApiResponse.success(approvals));
     }
 }

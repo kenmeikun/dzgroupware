@@ -180,31 +180,67 @@ export default function ApprovalDetailPage() {
     <div>
       <style>{`
         @media print {
+          /* 사이드바, 헤더, 버튼 등 숨기기 */
           .no-print {
             display: none !important;
           }
 
+          /* Layout의 여백 제거 */
+          body {
+            background: white !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          /* Content 영역의 여백 조정 */
+          .ant-layout-content {
+            margin: 0 !important;
+            padding: 0 16px !important;
+          }
+
+          /* 메인 컨테이너 여백 추가 */
+          > div {
+            padding: 0 16px !important;
+          }
+
+          /* Card 스타일 최적화 */
           .ant-card {
-            border: none;
-            box-shadow: none;
+            border: none !important;
+            box-shadow: none !important;
             page-break-inside: avoid;
+            margin-bottom: 8px !important;
           }
 
           .ant-card-head {
-            border-bottom: 2px solid #000;
-            padding: 12px 0;
+            border-bottom: 2px solid #000 !important;
+            padding: 8px 0 !important;
+            margin-bottom: 8px !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
           }
 
           .ant-card-body {
-            padding: 16px 0;
+            padding: 8px 0 !important;
           }
 
+          /* Descriptions 스타일 */
           .ant-descriptions-bordered .ant-descriptions-item-label {
             background-color: #f5f5f5 !important;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
+            font-weight: bold !important;
+            padding: 6px 12px !important;
           }
 
+          .ant-descriptions-bordered .ant-descriptions-item-content {
+            padding: 6px 12px !important;
+          }
+
+          .ant-descriptions-bordered .ant-descriptions-row {
+            border-bottom: 1px solid #000 !important;
+          }
+
+          /* Table 스타일 */
           .ant-table {
             page-break-inside: avoid;
           }
@@ -214,19 +250,53 @@ export default function ApprovalDetailPage() {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
             border: 1px solid #000 !important;
+            padding: 6px 8px !important;
+            font-weight: bold !important;
           }
 
           .ant-table-tbody > tr > td {
             border: 1px solid #000 !important;
+            padding: 6px 8px !important;
           }
 
+          /* Divider 최소화 */
+          .ant-divider {
+            margin: 8px 0 !important;
+          }
+
+          /* 지출 내역 HTML 스타일 */
+          .expense-description {
+            padding: 8px !important;
+            min-height: auto !important;
+          }
+
+          .expense-description table {
+            border-collapse: collapse !important;
+            width: 100% !important;
+          }
+
+          .expense-description th,
+          .expense-description td {
+            border: 1px solid #000 !important;
+            padding: 4px 6px !important;
+          }
+
+          .expense-description th {
+            background-color: #f0f0f0 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+
+          /* 페이지 설정 */
           @page {
-            margin: 2cm;
+            margin: 1cm;
             size: A4;
           }
 
-          body {
-            background: white;
+          /* Tag 색상 유지 */
+          .ant-tag {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
           }
         }
       `}</style>
@@ -298,6 +368,7 @@ export default function ApprovalDetailPage() {
 
           <Divider orientation="left">지출 내역</Divider>
           <div
+            className="expense-description"
             style={{
               padding: '16px',
               border: '1px solid #d9d9d9',

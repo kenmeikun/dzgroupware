@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -66,6 +67,7 @@ public class ApprovalService {
         if (request.getDocumentType() == DocumentType.EXPENSE_REPORT && request.getExpenseReport() != null) {
             ExpenseReport expenseReport = ExpenseReport.builder()
                     .approval(approval)
+                    .title(request.getTitle()) // 새 필드: approval의 title 사용
                     .purpose(request.getExpenseReport().getPurpose())
                     .amount(request.getExpenseReport().getAmount())
                     .expenseDate(request.getExpenseReport().getExpenseDate())
@@ -344,5 +346,50 @@ public class ApprovalService {
                 "APPROVAL",
                 approval.getId()
         );
+    }
+
+    /**
+     * 전체 결재 문서 조회 (관리자 전용, 필터 포함)
+     */
+    public List<ApprovalResponse> getAllApprovalsWithFilters(
+            DocumentType documentType,
+            ApprovalStatus status,
+            String searchType,
+            String searchValue,
+            LocalDate startDate,
+            LocalDate endDate
+    ) {
+        List<Approval> approvals = approvalRepository.findAll();
+
+        // 필터 적용
+        return approvals.stream()
+                .filter(approval -> documentType == null || approval.getDocumentType() == documentType)
+                .filter(approval -> status == null || approval.getStatus() == status)
+                .filter(approval -> {
+                    if (searchType == null || searchValue == null || searchValue.trim().isEmpty()) {
+                        return true;
+                    }
+                    if ("documentNumber".equals(searchType)) {
+                        return approval.getDocumentNumber().toLowerCase().contains(searchValue.toLowerCase());
+                    } else if ("title".equals(searchType)) {
+                        return approval.getTitle().toLowerCase().contains(searchValue.toLowerCase());
+                    }
+                    return true;
+                })
+                .filter(approval -> {
+                    if (startDate == null && endDate == null) {
+                        return true;
+                    }
+                    LocalDate createdDate = approval.getCreatedAt().toLocalDate();
+                    if (startDate != null && createdDate.isBefore(startDate)) {
+                        return false;
+                    }
+                    if (endDate != null && createdDate.isAfter(endDate)) {
+                        return false;
+                    }
+                    return true;
+                })
+                .map(this::convertToDto)
+                .collect(Collectors.toList());
     }
 }

@@ -54,4 +54,17 @@ export const approvalService = {
     const response = await api.post<ApiResponse<Approval>>(`/approvals/${id}/action`, request);
     return response.data.data;
   },
+
+  // 전체 결재 문서 조회 (관리자 전용)
+  getAllApprovals: async (params?: {
+    documentType?: string;
+    status?: string;
+    searchType?: string;
+    searchValue?: string;
+    startDate?: string;
+    endDate?: string;
+  }): Promise<Approval[]> => {
+    const response = await api.get<ApiResponse<Approval[]>>('/approvals/all', { params });
+    return response.data.data;
+  },
 };

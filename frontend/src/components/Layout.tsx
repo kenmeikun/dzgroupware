@@ -209,6 +209,11 @@ export default function Layout() {
           label: '사용자 관리',
         },
         {
+          key: '/approvals/management',
+          icon: <FileTextOutlined />,
+          label: '문서 관리',
+        },
+        {
           key: 'equipment',
           icon: <ToolOutlined />,
           label: '장비 관리',
@@ -278,7 +283,14 @@ export default function Layout() {
 
   return (
     <AntLayout style={{ minHeight: '100vh' }}>
-      <Sider collapsible collapsed={collapsed} onCollapse={setCollapsed}>
+      <style>{`
+        @media print {
+          .no-print {
+            display: none !important;
+          }
+        }
+      `}</style>
+      <Sider className="no-print" collapsible collapsed={collapsed} onCollapse={setCollapsed}>
         <div style={{
           height: 64,
           margin: 16,
@@ -300,7 +312,7 @@ export default function Layout() {
         />
       </Sider>
       <AntLayout>
-        <Header style={{
+        <Header className="no-print" style={{
           padding: '0 24px',
           background: '#fff',
           display: 'flex',

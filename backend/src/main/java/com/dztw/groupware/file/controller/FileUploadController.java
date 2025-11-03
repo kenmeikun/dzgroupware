@@ -3,6 +3,10 @@ package com.dztw.groupware.file.controller;
 import com.dztw.groupware.common.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -111,6 +115,60 @@ public class FileUploadController {
         } catch (IOException e) {
             log.error("Failed to upload expense attachment", e);
             return ResponseEntity.internalServerError().body(ApiResponse.error("파일 업로드에 실패했습니다."));
+        }
+    }
+
+    @GetMapping("/profiles/{filename:.+}")
+    public ResponseEntity<Resource> serveProfileImage(@PathVariable String filename) {
+        try {
+            Path filePath = Paths.get(profileImageDir).resolve(filename);
+            Resource resource = new FileSystemResource(filePath);
+
+            if (!resource.exists() || !resource.isReadable()) {
+                log.warn("Profile image not found or not readable: {}", filename);
+                return ResponseEntity.notFound().build();
+            }
+
+            // 파일 확장자에 따른 Content-Type 설정
+            String contentType = Files.probeContentType(filePath);
+            if (contentType == null) {
+                contentType = "application/octet-stream";
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .header(HttpHeaders.CACHE_CONTROL, "public, max-age=31536000")
+                    .body(resource);
+        } catch (IOException e) {
+            log.error("Failed to serve profile image: {}", filename, e);
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    @GetMapping("/expense-attachments/{filename:.+}")
+    public ResponseEntity<Resource> serveExpenseAttachment(@PathVariable String filename) {
+        try {
+            Path filePath = Paths.get(expenseAttachmentDir).resolve(filename);
+            Resource resource = new FileSystemResource(filePath);
+
+            if (!resource.exists() || !resource.isReadable()) {
+                log.warn("Expense attachment not found or not readable: {}", filename);
+                return ResponseEntity.notFound().build();
+            }
+
+            // 파일 확장자에 따른 Content-Type 설정
+            String contentType = Files.probeContentType(filePath);
+            if (contentType == null) {
+                contentType = "application/octet-stream";
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                    .body(resource);
+        } catch (IOException e) {
+            log.error("Failed to serve expense attachment: {}", filename, e);
+            return ResponseEntity.internalServerError().build();
         }
     }
 }

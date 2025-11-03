@@ -10,6 +10,7 @@ import ApprovalCreatePage from './pages/ApprovalCreatePage';
 import ApprovalPendingPage from './pages/ApprovalPendingPage';
 import ApprovalMyDraftsPage from './pages/ApprovalMyDraftsPage';
 import ApprovalDetailPage from './pages/ApprovalDetailPage';
+import ApprovalManagementPage from './pages/ApprovalManagementPage';
 import EquipmentStockPage from './pages/EquipmentStockPage';
 import EquipmentIssuedPage from './pages/EquipmentIssuedPage';
 import EquipmentDisposedPage from './pages/EquipmentDisposedPage';
@@ -80,6 +81,11 @@ function App() {
             <Route path="approvals/pending" element={<ApprovalPendingPage />} />
             <Route path="approvals/my-drafts" element={<ApprovalMyDraftsPage />} />
             <Route path="approvals/:id" element={<ApprovalDetailPage />} />
+            <Route path="approvals/management" element={
+              <AdminRoute>
+                <ApprovalManagementPage />
+              </AdminRoute>
+            } />
             <Route path="equipments/stock" element={<EquipmentStockPage />} />
             <Route path="equipments/issued" element={<EquipmentIssuedPage />} />
             <Route path="equipments/disposed" element={<EquipmentDisposedPage />} />

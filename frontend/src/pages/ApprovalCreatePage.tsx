@@ -454,28 +454,62 @@ export default function ApprovalCreatePage() {
             label="수신/맡참조"
             name="recipients"
           >
-            <Row gutter={8}>
-              <Col span={20}>
-                <Input placeholder="예: 경영지원팀장, 재무팀장" readOnly />
-              </Col>
-              <Col span={4}>
-                <Button block onClick={() => setIsRecipientModalVisible(true)}>선택</Button>
-              </Col>
-            </Row>
+            <div style={{ border: '1px solid #d9d9d9', borderRadius: '6px', padding: '8px', minHeight: '40px', backgroundColor: '#fff' }}>
+              <Space size={[8, 8]} wrap>
+                {selectedRecipients.map(user => (
+                  <Tag
+                    key={user.id}
+                    closable
+                    onClose={() => handleRemoveRecipient(user.id)}
+                    style={{ marginRight: 0 }}
+                  >
+                    {user.name} ({user.position}) - {user.departmentName}
+                  </Tag>
+                ))}
+                <Button
+                  type="dashed"
+                  size="small"
+                  icon={<PlusOutlined />}
+                  onClick={() => setIsRecipientModalVisible(true)}
+                >
+                  추가
+                </Button>
+              </Space>
+              {selectedRecipients.length === 0 && (
+                <span style={{ color: '#999', fontSize: '14px' }}>수신자를 추가해주세요</span>
+              )}
+            </div>
           </Form.Item>
 
           <Form.Item
             label="시행자"
             name="executor"
           >
-            <Row gutter={8}>
-              <Col span={20}>
-                <Input placeholder="예: 홍길동, 김철수" readOnly />
-              </Col>
-              <Col span={4}>
-                <Button block onClick={() => setIsExecutorModalVisible(true)}>선택</Button>
-              </Col>
-            </Row>
+            <div style={{ border: '1px solid #d9d9d9', borderRadius: '6px', padding: '8px', minHeight: '40px', backgroundColor: '#fff' }}>
+              <Space size={[8, 8]} wrap>
+                {selectedExecutors.map(user => (
+                  <Tag
+                    key={user.id}
+                    closable
+                    onClose={() => handleRemoveExecutor(user.id)}
+                    style={{ marginRight: 0 }}
+                  >
+                    {user.name} ({user.position}) - {user.departmentName}
+                  </Tag>
+                ))}
+                <Button
+                  type="dashed"
+                  size="small"
+                  icon={<PlusOutlined />}
+                  onClick={() => setIsExecutorModalVisible(true)}
+                >
+                  추가
+                </Button>
+              </Space>
+              {selectedExecutors.length === 0 && (
+                <span style={{ color: '#999', fontSize: '14px' }}>시행자를 추가해주세요</span>
+              )}
+            </div>
           </Form.Item>
 
           <Form.Item
